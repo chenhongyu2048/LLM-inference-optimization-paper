@@ -97,6 +97,7 @@ But my summary must not be informative enough, and I am looking forward to your 
 - [ ] [Resource-efficient Algorithms and Systems of Foundation Models: A Survey](https://dl.acm.org/doi/abs/10.1145/3706418)
 - [ ] [A Survey on Inference Engines for Large Language Models: Perspectives on Optimization and Efficiency](https://arxiv.org/abs/2505.01658)
 - [ ] [Parameter-Efficient Fine-Tuning for Large Models: A Comprehensive Survey](https://arxiv.org/abs/2403.14608): survey on PEFT
+- [ ] [A Comprehensive Survey on Distributed Deep Learning Training: Parallelism Strategies, Frameworks, and Network Interconnects](https://www.preprints.org/manuscript/202512.2207)
 
 Make useful benchmark or evaluation is helfpul.  
 
@@ -118,6 +119,7 @@ Make useful benchmark or evaluation is helfpul.
 
 - [ ] [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948): deepseek: mla + moe
 - [ ] [Every FLOP Counts: Scaling a 300B Mixture-of-Experts LING LLM without Premium GPUs](https://arxiv.org/abs/2503.05139): moe training with lower-specification hardware
+- [ ] [SAGESERVE: Optimizing LLM Serving on Cloud Data Centers with Forecast Aware Auto-Scaling](https://dl.acm.org/doi/abs/10.1145/3771576): one of the first such public studies of Internet-scale LLM workloads: managing mixed workloads, combines short-term request routing to data centers with long-term scaling of GPU VMs and model placement with higher lead times, and co-optimizes the routing and resource allocation problem
 
 ### Interesting *NEW* Frameworks in Parallel Decoding
 
@@ -156,6 +158,7 @@ Spend more time inferencing than pre-training
 - [ ] [Kinetics: Rethinking Test-Time Scaling Laws](https://arxiv.org/abs/2506.05333): it is more efficient to scale model size up to a threshold before investing more compute in test-time scaling, and propose sparse attention, which lowers per-token cost and enables longer generations and more parallel samples within the same resource budget
 - [ ] [BEST-Route: Adaptive LLM Routing with Test-Time Optimal Compute](https://arxiv.org/abs/2506.22716): for small models, generating multiple responses and selecting the best can enhance quality while remaining cheaper than a single large-model response, does such idea really make sense for users?
 - [ ] [Are We Scaling the Right Thing? A System Perspective on Test-Time Scaling](https://arxiv.org/abs/2509.19645): a system-driven perspective on TTS, analyzing how reasoning models scale against practical metrics
+- [ ] [PASCAL: A Phase-Aware Scheduling Algorithm for Serving Reasoning-based Large Language Models](https://2026.hpca-conf.org/details/hpca-2026-main-conference/19/PASCAL-A-Phase-Aware-Scheduling-Algorithm-for-Serving-Reasoning-based-Large-Language): a phase-aware scheduling algorithm that prioritizes reasoning to reduce TTFT while using controlled preemption and token pacing during answering to preserve Quality-of-Experience, accepted by HPCA'26
 
 #### GPT-o1
 
@@ -217,6 +220,9 @@ Also named as Speculative Sampling, model collaboration.
 - [ ] [SLED: A Speculative LLM Decoding Framework for Efficient Edge Serving](https://arxiv.org/abs/2506.09397): deploy draft model on edge divices and shared edge server to verify tokens
 - [ ] [FastVLM: Self-Speculative Decoding for Fast Vision-Language Model Inference](https://arxiv.org/abs/2510.22641): speculation could be used by VLM
 - [ ] [Scaling LLM Speculative Decoding: Non-Autoregressive Forecasting in Large-Batch Scenarios](https://arxiv.org/abs/2511.20340): SpecFormer, a novel architecture that integrates unidirectional and bidirectional attention mechanisms, to combine the autoregressive model's ability to extract information from the entire input sequence with the parallel generation benefits of non-autoregressive models
+- [ ] [AdaSpec: Adaptive Speculative Decoding for Fast, SLO-Aware Large Language Model Serving](https://dl.acm.org/doi/abs/10.1145/3772052.3772239): dynamically adjusts speculative strategies according to real-time request loads and system configurations, accepted by SoCC'25
+- [ ] [WISP: Waste- and Interference-Suppressed Distributed Speculative LLM Serving at the Edge via Dynamic Drafting and SLO-Aware Batching](https://arxiv.org/abs/2601.11652): offload draft model computation to edge device
+- [ ] [Towards Efficient LLM Inference via Collective and Adaptive Speculative Decoding](https://dl.acm.org/doi/10.1145/3712285.3759834): harnesses multiple SSMs to collaboratively predict LLM outputs, uses a pipelined execution to hide the latency of SSM speculation, proposes a mechanism to dynamically determine the optimal speculation length of SSM at runtime, accepted by SC'25
 
 #### different model collaboration  
 
@@ -255,6 +261,7 @@ Some knowledege about data parallel, model tensor parallel, and model pipeline p
 - [ ] [TD-Pipe: Temporally-Disaggregated Pipeline Parallelism Architecture for High-Throughput LLM Inference](https://arxiv.org/abs/2506.10470): disaggregates the prefill and decode phases in the temporal dimension, so as to eliminate pipeline bubbles caused by the phase switching in pipeline parallelism in serving
 - [ ] [Serving LLM in Distributed GPU Cluster With Fine-Grain Pipeline Constraints](https://ieeexplore.ieee.org/abstract/document/11143904): dynamically adjusts time constraints based on workload patterns to balance pipeline stages
 - [ ] [FlexPipe: Adapting Dynamic LLM Serving Through Inflight Pipeline Refactoring in Fragmented Serverless Clusters](https://arxiv.org/abs/2510.11938): dynamically reconfigures pipeline architectures during runtime, accepted by EuroSys'26
+- [ ] [Dynamic Micro-Batch and Token-Budget Scheduling for IoT-Scale Pipeline-Parallel LLM Inference](https://www.mdpi.com/1424-8220/26/4/1101):  runtime-adaptive scheduler that jointly tunes token budgets and micro-batch counts to balance prefill/decode workloads and minimize pipeline bubbles
 - [ ] [Optimizing Long-context LLM Serving via Fine-grained Sequence Parallelism](https://arxiv.org/abs/2511.06247v1): Chunkwise Dynamic Sequence Parallelism (CDSP), a fine-grained parallelism strategy that assigns SP sizes across intra-request token segments
 
 #### Communication Overlap
@@ -292,6 +299,9 @@ Ignore some of the earliest papers and focus on the latest work to optimize this
 - [ ] [Adaptive Rescheduling in Prefill-Decode Disaggregated LLM Inference](https://arxiv.org/abs/2510.13668): dynamic prefill-decode resource scheduling
 - [ ] [A Dynamic PD-Disaggregation Architecture for Maximizing Goodput in LLM Inference Serving](https://arxiv.org/abs/2511.20982): a dynamic LLM inference system that adjusts instance allocations to achieve an optimal prefill-to-decoding (P/D) ratio based on real-time load monitoring
 - [ ] [DuetServe: Harmonizing Prefill and Decode for LLM Serving via Adaptive GPU Multiplexing](https://arxiv.org/abs/2511.04791): decouple prefill and decode execution only when needed through fine-grained, adaptive SM partitioning that provides phase isolation only when contention threatens latency service level objectives
+- [ ] [DisHelis: Optimizing Deployment of Disaggregated LLMs Inference Serving Over Heterogeneous Environments via Hierarchical Max-Flow](https://ieeexplore.ieee.org/abstract/document/11361142): split resources for prefill/decode stages and dynamic role switch
+- [ ] [RAPID-Serve: Resource-efficient and Accelerated P/D Intra-GPU Disaggregation](https://arxiv.org/abs/2601.11822): multiplex GPU for executing prefill and decode concurently based AMD CU masking
+- [ ] [DOPO: A Dynamic PD-Disaggregation Architecture for Maximizing Goodput in LLM Inference Serving](https://arxiv.org/abs/2511.20982): achieve an optimal prefill-to-decoding (P/D) ratio based on real-time load monitoring
 
 ### Prune & Sparsity 💡
 
@@ -321,6 +331,7 @@ We mainly focus on Semi-structured and Structured pruning becasue they can accel
 - [ ] [Samoyeds: Accelerating MoE Models with Structured Sparsity Leveraging Sparse Tensor Cores](https://dl.acm.org/doi/10.1145/3689031.3717455): EuroSys'25
 - [ ] [LServe: Efficient Long-sequence LLM Serving with Unified Sparse Attention](https://openreview.net/forum?id=KQ4pJFFqT1): Efficient long-context LLM serving with unified block sparse attention, up to 3.3x faster decoding than TensorRT-LLM, accpeted by MLSYS'25
 - [ ] [SparseServe: Unlocking Parallelism for Dynamic Sparse Attention in Long-Context LLM Serving](https://arxiv.org/abs/2509.24626): for Dynamic sparse attention, solve the challenges: fragmented KV cache access, HBM cache contention, and high HBM demands of hybrid batching
+- [ ] [DualSpar: A Dual-Granularity Memory Framework with Adaptive Sparsity for Efficient LLM Inference](https://ieeexplore.ieee.org/abstract/document/11310899): it binds token importance to KV cache block granularity and incorporates system load and request length into sparsity decision to optimize LLM inference with sparse KV cache, accepted by ICCD'25
 
 ### Quantization 💡
 
@@ -378,6 +389,9 @@ Low-precision for memory and computing efficiency.
 - [ ] [Efficient and Workload-Aware LLM Serving via Runtime Layer Swapping and KV Cache Resizing](https://arxiv.org/abs/2506.02006): replace layers weights with different quantization type, and dynamic adjust KV cache capacity
 - [ ] ⭐ [Efficient Mixed-Precision Large Language Model Inference with TurboMind](https://arxiv.org/abs/2508.15601): a General Matrix Multiply (GEMM) pipeline that optimizes matrix operations through offline weight packing and online acceleration, and an attention pipeline that enables efficient attention computation with arbitrary Query, Key, and Value precision combinations
 - [ ] [LiquidGEMM: Hardware-Efficient W4A8 GEMM Kernel for High-Performance LLM Serving](https://arxiv.org/abs/2509.01229): accepted by SC'25
+- [ ] ⭐ [BitDecoding: Unlocking Tensor Cores for Long-Context LLMs with Low-Bit KV Cache](https://arxiv.org/abs/2503.18773): efficiently decode low-bit KV caches by cooperatively leveraging CUDA cores and Tensor Cores, accepted by HPCA'26
+- [ ] [High-Throughput Non-uniformly Quantized 3-bit LLM Inference](https://dl.acm.org/doi/10.1145/3774934.3786423): hardware-aligned bit shuffling and fused dequantization-multiplication pipeline that effectively maps workloads on both CUDA and Tensor Cores, accepted by PPoPP'26
+- [ ] [JanusQuant: Accurate and Efficient 2-bit KV Cache Quantization for Long-Context Inference](https://dl.acm.org/doi/10.1145/3774934.3786428): based on RtSmooth, a novel runtime smoothing quantization algorithm that mitigates outlier-induced accuracy loss via adaptive transformation, accepted by PPoPP'26
 
 ### Batch Processing
 
@@ -422,8 +436,8 @@ This part include some impressive work optimizing LLM computing by observing the
 #### FlashAttention Family
 
 - [ ] ⭐ [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135): one of the most important work these years, both simple and easy to use, by Tri DAO
-- [ ] ⭐ [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691): you'd better not ignore it  
-- [ ] ⭐ [Flash-Decoding for long-context inference](https://crfm.stanford.edu/2023/10/12/flashdecoding.html): you'd better not ignore it, too  
+- [ ] ⭐ [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691): you'd better not ignore it
+- [ ] ⭐ [Flash-Decoding for long-context inference](https://crfm.stanford.edu/2023/10/12/flashdecoding.html): you'd better not ignore it, too
 - [ ] ⭐ [Flash-LLM: Enabling Cost-Effective and Highly-Efficient Large Generative Model Inference with Unstructured Sparsity](https://arxiv.org/abs/2309.10285): successor to FlashAttention in inference, accepted by VLDB'24
 - [x] ⭐ [FlashDecoding++: Faster Large Language Model Inference on GPUs](https://arxiv.org/abs/2311.01282): worth reading, FLashDecoding follow-up  
 - [ ] [SubGen: Token Generation in Sublinear Time and Memory](https://arxiv.org/abs/2402.06082)
@@ -431,6 +445,9 @@ This part include some impressive work optimizing LLM computing by observing the
 - [ ] [Lean Attention: Hardware-Aware Scalable Attention Mechanism for the Decode-Phase of Transformers](https://arxiv.org/abs/2405.10480): modification in self-attention
 - [ ] [FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608)
 - [ ] [Flex Attention: A Programming Model for Generating Optimized Attention Kernels](https://arxiv.org/abs/2412.05496): auto-generated attention kernel
+- [ ] [XY-Serve: End-to-End Versatile Production Serving for Dynamic LLM Workloads](https://dl.acm.org/doi/abs/10.1145/3760250.3762228): decomposing computations into unified, hardware-friendly, fine-grained meta primitives to optimize both attention and linear computation
+- [ ] [MetaAttention: A Unified and Performant Attention Framework across Hardware Backends](https://dl.acm.org/doi/10.1145/3774934.3786444): attention can be abstracted into two operations: relevance scoring and aggregation, then design a cross-backend attention runtime around these operations that generalizes to variants of attention with customizable operators, accepted by PPoPP'26
+- [ ] [FlashAttention-T: Towards Fully Tensorized Attention by Exploiting Tensor-Vector Parallelism](https://dl.acm.org/doi/10.1145/3774934.3786425): offload critical softmax primitives to idle tensor units, accepted by PPoPP'26
 
 #### Optimization focus on Auto-regressive Decoding
 
@@ -449,6 +466,7 @@ This part include some impressive work optimizing LLM computing by observing the
 - [ ] [Focus: High-Performant and Customizable Attention Engine for LLM Serving](https://mlsys.org/virtual/2025/poster/2980): flexible attention engine, advised by Chen Tianqi and accepted by MLSYS'25
 - [ ] [ML-Triton, A Multi-Level Compilation and Language Extension to Triton GPU Programming](https://arxiv.org/abs/2503.14985): Multi-level Triton
 - [ ] [TyphoonMLA: A Mixed Naive-Absorb MLA Kernel For Shared Prefix](https://arxiv.org/abs/2509.21081): MLA kernel for shared prefix in particular
+- [ ] [HyTiS: Hybrid Tile Scheduling for GPU GEMM with Enhanced Wave Utilization and Cache Locality](https://dl.acm.org/doi/10.1145/3712285.3759771): GEMM optimization, accepted by SC'25
 
 ### Memory Manage
 
@@ -527,6 +545,9 @@ This part is inspired by PagedAttention of vLLM. And there are many Top-Conferen
 - [ ] [Oneiros: KV Cache Optimization through Parameter Remapping for Multi-tenant LLM Serving](https://arxiv.org/abs/2507.11507): avoids KV cache swapping by remapping, and thereby repurposing, the memory allocated to model parameters for KV cache, exploiting the high CPU-GPU bandwidth offered by the modern hardware (such as GH hardware), accepted by SoCC'25
 - [ ] [FineServe: Precision-Aware KV Slab and Two-Level Scheduling for Heterogeneous Precision LLM Serving](https://arxiv.org/abs/2509.06261): with KV Slab, a precision-aware adaptive memory management technique dynamically allocating KV cache based on model quantization characteristics, significantly reducing GPU memory fragmentation
 - [ ] [Throughput-Oriented LLM Inference via KV-Activation Hybrid Caching with a Single GPU](https://jaehyuk-huh.github.io/papers/lee_iccd2025_capture.pdf): stores activation checkpoints instead of keys and values during intermediate inference stages
+- [ ] [Understanding Bottlenecks for Efficiently Serving LLM Inference With KV Offloading](https://arxiv.org/abs/2601.19910): understanding KV cache offloading
+- [ ] [RoMe: Row Granularity Access Memory System for Large Language Models](https://arxiv.org/abs/2512.01541): optimize memory access from hardware spec by using larger Row Granularity, accepted by HPCA'26
+- [ ] [10Cache: Heterogeneous Resource-Aware Tensor Caching and Migration for LLM Training](https://dl.acm.org/doi/10.1145/3772052.3772236): solve memory constraints in training by intelligently coordinating memory usage across GPU, CPU, and NVMe tiers, accepted by SoCC'25
 
 #### Prefix Sharing
 
@@ -536,6 +557,7 @@ note: some papers about prefix sharing is not in this section
 - [ ] [Marconi: Prefix Caching for the Era of Hybrid LLMs](https://openreview.net/forum?id=RUaMUu7vMX): prefix caching target at State Space Models
 - [ ] ⭐ [TokenLake: A Unified Segment-level Prefix Cache Pool for Fine-grained Elastic Long-Context LLM Serving](https://arxiv.org/abs/2508.17219): a unified segment-level prefix cache pool, TokenLake, which uses a declarative cache interface to expose requests' query tensors, prefix caches, and cache-aware operations to TokenLake for efficient pooling, under guidence of Xin JIN
 - [ ] [Strata: Hierarchical Context Caching for Long Context Language Model Serving](https://arxiv.org/abs/2508.18572): a hierarchical context caching framework designed for efficient long context LLM serving, introduces GPU-assisted I/O to combat KV cache fragmentation, employs cache-aware request scheduling to balance compute with I/O latency and overlapping unavoidable stalls
+- [ ] [PAT: Accelerating LLM Decoding via Prefix-Aware Attention with Resource Efficient Multi-Tile Kernel](https://arxiv.org/pdf/2511.22333): fully exploit prefix sharing in attention computation by reduce redundant KV cache loading from GMEM to SMEM with an optimized kernel, accepted by ASPLOS'26
 
 ### Inference on hardware: GPUs, CPUs or based on SSD
 
@@ -554,6 +576,10 @@ note: some papers about prefix sharing is not in this section
 - [ ] [PASK: Cold Start Mitigation for Inference with Proactive and Selective Kernel Loading on GPUs](https://xianweiz.github.io/doc/papers/pask_dac25.pdf): DAC's paper for hardware
 - [ ] [Performance Implications of Pipelining the Data Transfer in CPU-GPU Heterogeneous Systems](https://dl.acm.org/doi/full/10.1145/3746231): talk about CPU-GPU data transfer with pin memory, UVM and asyncMemcpy
 - [ ] [LLMShare: Optimizing LLM Inference Serving with Hardware Architecture Exploration](https://ieeexplore.ieee.org/abstract/document/11132534): a simulator that models the performance and cost across different hardware solutions and introduce a customized design space exploration framework to identify optimal setups efficiently, accepted by DAC'25
+- [ ] [μShare: Non-Intrusive Kernel Co-Locating on NVIDIA GPUs](https://conf.researchr.org/profile/CC-2026/kangchen1):  enables intra-SM scattered co-locating of kernels to solve the problem that a kernel saturating only a subset of intra-SM hardware resources while leaving others underutilized
+- [ ] [FlashFuser: Expanding the Scale of Kernel Fusion for Compute-Intensive Operators via Inter-Core Connection](https://arxiv.org/abs/2512.12949): leverage the distributed shared memory to help kernel fusion to reduce memory access, accepted by HPCA'26
+- [ ] [Exploiting Efficient Mapping and Pipelined Execution for Accelerating SpMV on Tensor Cores](https://dl.acm.org/doi/10.1145/3774934.3786441): efficient Tensor Core mapping and optimized pipeline execution for SpMV, accepted by PPoPP'26
+- [ ] [HELM: Characterizing Unified Memory Accesses to Improve GPU Performance under Memory Oversubscription](https://dl.acm.org/doi/10.1145/3712285.3759812): characterize unified memory access patterns across diverse applications to select optimal UM migration and placement policies under oversubscription, accepted by SC'25
 
 #### GPU sharing
 
@@ -562,6 +588,10 @@ note: some papers about prefix sharing is not in this section
 - [ ] [Efficient Performance-Aware GPU Sharing with Compatibility and Isolation through Kernel Space Interception](https://www.usenix.org/conference/atc25/presentation/zhang-shulai): a kernel-space GPU-sharing scheme that ensures compatibility and isolation, accepted by ATC'25
 - [ ] ⭐ [LithOS: An Operating System for Efficient Machine Learning on GPUs](https://dl.acm.org/doi/10.1145/3731569.3764818): amazing work, also helps understand GPU system, accepted by SOSP'25
 - [ ] [Prism: Unleashing GPU Sharing for Cost-Efficient Multi-LLM Serving](https://arxiv.org/abs/2505.04021): tackles a key limitation of existing systems: the lack of cross-model memory coordination to unleashe the full potential of GPU sharing, under guidence of Ion Stoica
+- [ ] [Hummingbird: SLO-Oriented GPU Preemption at Microsecond-scale](https://arxiv.org/abs/2601.04071): microsecond-scale GPU preemption to harveste idle GPU time slices, seems low-priority tasks give up time to the high-priority tasks
+- [ ] [Multiplexed Heterogeneous LLM Serving via Stage-Aligned Parallelism](https://dl.acm.org/doi/10.1145/3772052.3772207): GPU sharing for for serving heterogeneous LLMs, accepted by SoCC'25
+- [ ] [Understanding GPU Resource Interference One Level Deeper](https://dl.acm.org/doi/10.1145/3772052.3772270): contension for shared GPU resources in block schedulers, compute units, L1/L2 caches, and memory bandwidth, accepted by SoCC'25
+- [ ] [BOER: Enhancing Resource Utilization for Deep Learning Inference with Hybrid Spatial GPU Sharing](https://dl.acm.org/doi/10.1145/3712285.3759857): combines MPS atop MIG partitions to reduce interference and enhance GPU utilization, accepted by SC'25
 
 #### CPUs or based on SSD
 
@@ -613,6 +643,8 @@ Making optimization for the calculating on CPU or SSD will have different method
 - [ ] [Sandwich: Separating Prefill-Decode Compilation for Efficient CPU LLM Serving](https://arxiv.org/abs/2507.18454): a hardware-centric CPU-based LLM serving engine that uses different execution plans for the prefill and decode phases and optimizes them separately, under guidence of Chuan WU
 - [ ] [SiPipe: Bridging the CPU-GPU Utilization Gap for Efficient Pipeline-Parallel LLM Inference](https://arxiv.org/abs/2506.22033): leveraging underutilized CPU resources to offload auxiliary computation and communication, with CPU sampling, a token-safe execution model, and structure-aware transmission
 - [ ] [Q-Infer: Towards Efficient GPU-CPU Collaborative LLM Inference via Sparsity-Aware Dynamic Scheduling](https://dl.acm.org/doi/abs/10.1145/3764589): utilize sparsity to conduct GPU-CPU collaborative inference
+- [ ] [LILo: Harnessing the On-chip Accelerators in Intel CPUs for Compressed LLM Inference Acceleration](https://2026.hpca-conf.org/details/hpca-2026-main-conference/54/LILo-Harnessing-the-On-chip-Accelerators-in-Intel-CPUs-for-Compressed-LLM-Inference-): leveraging an on-chip lossless compression accelerator in the latest Intel CPUs, to accelerate inference under memory capacity constraints, accepted by HPCA'26
+- [ ] [AGILE: Lightweight and Efficient Asynchronous GPU-SSD Integration](https://dl.acm.org/doi/10.1145/3712285.3759778): a lightweight asynchronous GPU-centric I/O library that eliminates deadlock risks, integrates a flexible HBM-based software cache, and overlaps computation and I/O, accepted by SC'25
 
 #### Inference on personal device
 
@@ -653,9 +685,9 @@ Including edge systems now.
 - [ ] [Hetis: Serving LLMs in Heterogeneous GPU Clusters with Fine-grained and Dynamic Parallelism](https://arxiv.org/abs/2509.08309): it selectively parallelizes compute-intensive operations to reduce latency and dynamically distributes Attention computations to low-end GPUs at a head granularity, and an online load dispatching policy that continuously optimizes serving performance by carefully balancing network latency, computational load, and memory intensity
 - [ ] [SplitQuant: Resource-Efficient LLM Offline Serving on Heterogeneous GPUs via Phase-Aware Model Partition and Adaptive Quantization](https://ieeexplore.ieee.org/abstract/document/11186491): co-designing quantization and model partitioning strategies for heterogeneous environments
 - [ ] [Cronus: Efficient LLM inference on Heterogeneous GPU Clusters via Partially Disaggregated Prefill](https://arxiv.org/abs/2509.17357): partitions each prefill stage and executes its initial portion on the low-end GPU, while overlapping the remaining prefill and decode stages of earlier requests on the high-end GPU
-- [ ] [Cauchy: A Cost-Efficient LLM Serving System through Adaptive Heterogeneous Deployment](https://zhangmenghao.github.io/papers/SoCC2025-Cauchy.pdf): adaptively deploys prefill and decode computation
-to the most suitable heterogeneous GPUs and dynamically schedules user requests, accepted by SoCC'25
+- [ ] [Cauchy: A Cost-Efficient LLM Serving System through Adaptive Heterogeneous Deployment](https://dl.acm.org/doi/abs/10.1145/3772052.3772264): adaptively deploys prefill and decode computation to the most suitable heterogeneous GPUs and dynamically schedules user requests, accepted by SoCC'25
 - [ ] ⭐ [FlowMesh: A Service Fabric for Composable LLM Workflows](https://arxiv.org/abs/2510.26913): AI deployment increasingly resembles a pipeline of data transformation, fine-tuning, and agent interactions, so propose FlowMesh, a multi-tenant service fabric that executes and optimizes these workloads as one shared service instead of isolated pipelines; decomposes workflows into fine-grained operators
+- [ ] [Hybrid Learning and Optimization-Based Dynamic Scheduling for DL Workloads on Heterogeneous GPU Clusters](https://dl.acm.org/doi/10.1145/3772052.3772257): an application-agnostic reinforcement learning (RL)-based scheduling framework that dynamically prioritizes and allocates DL jobs on heterogeneous GPU clusters, accepted by SoCC'25
 
 ### Communication Optimization
 
@@ -699,6 +731,7 @@ In this part, researchers provide some algorithm-based method to optimizing LLM 
 - [ ] [FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving](https://openreview.net/forum?id=RXPofAsL8F)
 - [ ] [Efficiently Programming Large Language Models using SGLang](https://arxiv.org/abs/2312.07104): we can get some optimization from here
 - [ ] [Inferflow: an Efficient and Highly Configurable Inference Engine for Large Language Models](https://arxiv.org/abs/2401.08294): different parallel, by Tencent
+- [ ] [Characterizing Cloud-Native LLM Inference at ByteDance and Exposing Optimization Challenges and Opportunities for Future AI Accelerators](https://2026.hpca-conf.org/details/hpca-2026-industry-track/2/Characterizing-Cloud-Native-LLM-Inference-at-ByteDance-and-Exposing-Optimization-Chal): analyse on acceleraters from bytedance, accepted by HPCA'26
 
 ### LLM Serving 💡
 
@@ -786,6 +819,8 @@ LLM server providers will focus on this part. Engineering practices are just as 
 - [ ] [Synera: Synergistic LLM Serving across Device and Cloud at Scale](https://arxiv.org/abs/2511.07423): device-cloud synergistic LLM serving system with optimization on offloading decisions, pipeline stalls, and batching bottlenecks
 - [ ] [Vortex: Hosting ML Inference and Knowledge Retrieval Services With Tight Latency and Throughput Requirements](https://arxiv.org/abs/2511.02062): deploying ML inference and knowledge retrieval as services(not very clear)
 
+- [ ] [Laser: Unlocking Layer-Level Scheduling for Efficient Multi-SLO LLM Serving](https://dl.acm.org/doi/abs/10.1145/3774934.3786413): scheduling layer-grained execution for efficient multi-SLO LLM serving, instead of iteration-level, accepted by PPoPP'26
+
 #### LLM as microservice
 
 - [ ] ⭐ [A System for Microserving of LLMs](https://arxiv.org/abs/2412.12488): seems a idea and industrial practice that makes sense
@@ -802,6 +837,8 @@ LLM server providers will focus on this part. Engineering practices are just as 
 - [ ] [FluidFaaS: A Dynamic Pipelined Solution for Serverless Computing with Strong Isolation-based GPU Sharing](https://dl.acm.org/doi/10.1145/3731545.3731580): serverless computing + MIG to fully use GPU, accepted by HPDC'25
 - [ ] [DEEPSERVE: Serverless Large Language Model Serving at Scale](https://www.usenix.org/conference/atc25/presentation/hu-junhao): Industrial-grade framework for serverless LLM serving, accepted by ATC'25
 - [ ] [Torpor: GPU-Enabled Serverless Computing for Low-Latency, Resource-Efficient Inference](https://www.usenix.org/conference/atc25/presentation/yu): uses various techniques, including asynchronous API redirection, GPU runtime sharing, pipelined model execution, and efficient GPU memory management, to minimize latency overhead caused by model swapping, accepted by ATC'25
+- [ ] [FlashServe: Cost-Efficient Serverless Inference Scheduling for Large Language Models via Tiered Memory Management and Predictive Autoscaling](https://www.preprints.org/manuscript/202512.1908): fast model loading to reduce cold-start, even support adapter multiplexing (not clear the difference with ServerlessLoRA)
+- [ ] [Towards Resource-Efficient Serverless LLM Inference with SLINFER](https://arxiv.org/abs/2507.00507): support serverless LLM deployment tailored for small- to mid-sized LLMs that enables elastic and on-demand sharing, and further leveraging CPUs, accepted by HPCA'26
 
 #### Aligning Systems
 
@@ -827,6 +864,8 @@ LLM server providers will focus on this part. Engineering practices are just as 
 - [ ] [Unlock the Potential of Fine-grained LLM Serving via Dynamic Module Scaling](https://arxiv.org/abs/2507.18006): an elastic system that facilitates dynamic and fine-grained scaling through dynamically regulates module-level resource allocation and performance optimization
 - [ ] [Temporal-Aware GPU Resource Allocation for Distributed LLM Inference via Reinforcement Learning](https://arxiv.org/abs/2507.10259): a two-layer design: a macro-level scheduler leverages reinforcement learning and optimal transport to coordinate inter-region task distribution, while a micro-level allocator refines task-to-server assignments within each region to reduce latency and switching costs
 - [ ] ⭐ [From Models to Operators: Rethinking Autoscaling Granularity for Large Generative Models](https://arxiv.org/abs/2511.02248): an operator-level autoscaling framework, which allocates resources at finer (operator)-granularity, optimizing the scaling, batching, and placement based on individual operator profiles (furthermore, scaling to multi-agent system)
+- [ ] [MaverIQ: Fingerprint-Guided Extrapolation and Fragmentation-Aware Layering for Intent-Based LLM Serving](https://dl.acm.org/doi/full/10.1145/3712285.3759867): use Layer-based fingerprint to analyse deployment configuration performance, propose insight: unbanlanced layer deployment for pipeline parallel in inference give limited effect on latency (not very make sense), accepted by SC'25
+- [ ] [ZipBatch: Multi-Tenant GPU Batching with Dual-Resource Regulation](https://dl.acm.org/doi/abs/10.1145/3772052.3772229): elastic fine-grained GPU resource provisioning for different tenant to reduce mismatch between heterogeneous burstiness and immutable resource configurations, accepted by SoCC'25
 
 #### Request Scheduling
 
@@ -852,6 +891,8 @@ LLM server providers will focus on this part. Engineering practices are just as 
 - [ ] [SLICE: SLO-Driven Scheduling for LLM Inference on Edge Computing Devices](https://arxiv.org/abs/2510.18544): an innovative scheduling solution designed for edge computing scenarios with differentiated SLO requirements, combined with a utility-maximizing request scheduling algorithm with a dynamic iterative control mechanism for generation rates
 - [ ] [FairBatching: Fairness-Aware Batch Formation for LLM Inference](https://arxiv.org/abs/2510.14392): an adaptive Prefill/Decode batch capacity determination mechanism, which dynamically adjusts the computational budget to improve the GPU utilization without triggering SLO violations, optimization on sarathi, under guidence of Haibo CHEN
 - [ ] [Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live](https://arxiv.org/abs/2511.02230): a serving system to optimize job completion time for multi-turn agent workloads by combining tool-aware KV cache timeout with program-level scheduling, under guidence of Ion Stoica
+- [ ] [LLM Inference Scheduling: A Survey of Techniques, Frameworks, and Trade-offs](https://www.techrxiv.org/doi/full/10.36227/techrxiv.176238087.79673350): a survey for request scheduling, from Huawei
+- [ ] [Large-Scale LLM Inference with Heterogeneous Workloads: Prefill-Decode Contention and Asymptotically Optimal Control](https://arxiv.org/abs/2602.02987): scheduling workload by formulating LLM inference as a multiclass many-server queueing network with state-dependent service rates
 
 #### Shared Prefix Serving
 
@@ -862,7 +903,7 @@ LLM server providers will focus on this part. Engineering practices are just as 
 - [x] [S-LoRA: Serving Thousands of Concurrent LoRA Adapters](https://arxiv.org/abs/2311.03285): beginninf of Serving for LoRA, under the guidence of Ion Stoica: accepted by MLSys'24
 - [ ] [Dynamic LoRA Serving System for Offline Context Learning](https://people.eecs.berkeley.edu/~kubitron/courses/cs262a-F23/projects/reports/project1011_paper_92116151989678177816.pdf): successor of S-LoRA
 - [x] [CaraServe: CPU-Assisted and Rank-Aware LoRA Serving for Generative LLM Inference](https://arxiv.org/abs/2401.11240): serving LoRA is becoming more and more important, accepted by ATC'25
-- [ ] [TOPPINGS: CPU-Assisted, Rank-Aware Adapter Serving for LLM Inference](https://home.cse.ust.hk/~weiwa/papers/toppings-atc25.pdf): CARAServer's ATC version
+- [x] [TOPPINGS: CPU-Assisted, Rank-Aware Adapter Serving for LLM Inference](https://home.cse.ust.hk/~weiwa/papers/toppings-atc25.pdf): CARAServer's ATC version
 - [x] [PUNICA: MULTI-TENANT LORA SERVING](https://arxiv.org/pdf/2310.18547.pdf): accepted by MLSys'24
 - [ ] [Petals: Collaborative Inference and Fine-tuning of Large Models](https://arxiv.org/abs/2209.01188)
 - [ ] [LoRA-Switch: Boosting the Efficiency of Dynamic LLM Adapters via System-Algorithm Co-design](https://arxiv.org/abs/2405.17741): maybe useful, kernel optimization
@@ -873,16 +914,21 @@ LLM server providers will focus on this part. Engineering practices are just as 
 - [ ] [Comparative Analysis and Optimization of LoRA Adapter Co-serving for Large Language Models](https://dl.acm.org/doi/abs/10.1145/3704440.3704777): more like a survey for LoRA serving
 - [ ] [Dynamic Operator Optimization for Efficient Multi-Tenant LoRA Model Serving](https://ojs.aaai.org/index.php/AAAI/article/view/34453): introducing Dynamic Operator Optimization (Dop), an advanced automated optimization technique designed to dynamically optimize the Segmented Gather Matrix-Vector Multiplication (SGMV) operator based on specific scenarios, accepted by AAAI'25
 - [ ] [DeltaZip: Efficient Serving of Multiple Full-Model-Tuned LLMs](https://arxiv.org/abs/2312.05215): compress model deltas to serves multiple full-parameter fine-tuned models(maybe not LoRA fine-tune?)
-- [ ] [ServerlessLoRA: Minimizing Latency and Cost in Serverless Inference for LoRA-Based LLMs](https://arxiv.org/abs/2505.14468): in fact similar to S-LoRA, on the background of serverless LLM+LoRA model
-- [ ] [Improving the Serving Performance of Multi-LoRA Large Language Models via Efficient LoRA and KV Cache Management](https://arxiv.org/abs/2505.03756): GPU memory management on both KV cache and LoRA weights
+- [x] [ServerlessLoRA: Minimizing Latency and Cost in Serverless Inference for LoRA-Based LLMs](https://arxiv.org/abs/2505.14468): in fact similar to S-LoRA, on the background of serverless LLM+LoRA model
+- [x] [Improving the Serving Performance of Multi-LoRA Large Language Models via Efficient LoRA and KV Cache Management](https://arxiv.org/abs/2505.03756): GPU memory management on both KV cache and LoRA weights
 - [ ] [Katz: Efficient Workflow Serving for Diffusion Models with Many Adapters](https://www.usenix.org/conference/atc25/presentation/li-suyi-katz): take ControlNet off the critical path with a ControlNet-as-a-Service design in T2I service, accepted by ATC'25
 - [ ] [ExpertWeave: Efficiently Serving Expert-Specialized Fine-Tuned Adapters at Scale](https://arxiv.org/abs/2508.17624): serve multiple LoRAs for MoE models
-- [ ] [Chameleon: Adaptive Caching and Scheduling for Many-Adapter LLM Inference Environments](https://dl.acm.org/doi/10.1145/3725843.3756083): cache LoRA adapters on GPU and LoRA scheduling, accepted by MICRO'26
+- [x] [Chameleon: Adaptive Caching and Scheduling for Many-Adapter LLM Inference Environments](https://dl.acm.org/doi/10.1145/3725843.3756083): cache LoRA adapters on GPU and LoRA scheduling, accepted by MICRO'26
 - [ ] [Maximizing GPU Efficiency via Optimal Adapter Caching: An Analytical Approach for Multi-Tenant LLM Serving](https://arxiv.org/abs/2508.08343): an analytical, AI-driven pipeline that accurately determines the optimal allocation of adapters in single-node setups
 - [ ] [EdgeLoRA: An Efficient Multi-Tenant LLM Serving System on Edge Devices](https://dl.acm.org/doi/abs/10.1145/3711875.3729141): Deploying fine-tuned LLMs on multi-tenant edge devices, accepted by MobiSys'25
-- [ ] [Cannikin: No Lagger of SLO in Concurrent Multiple LoRA LLM Serving](https://ieeexplore.ieee.org/abstract/document/11082562): optimizes the minimum of the SLO attainments of all LoRA services in the serving system, denoted as lagger-SLO attainment, under guidence of Xin JIN, accepted by TPDS'25
+- [x] [Cannikin: No Lagger of SLO in Concurrent Multiple LoRA LLM Serving](https://ieeexplore.ieee.org/abstract/document/11082562): optimizes the minimum of the SLO attainments of all LoRA services in the serving system, denoted as lagger-SLO attainment, under guidence of Xin JIN, accepted by TPDS'25
 - [ ] [Rock: Serving Multimodal Models in Cloud with Heterogeneous-Aware Resource Orchestration for Thousands of LoRA Adapters](https://ieeexplore.ieee.org/abstract/document/11186463): serving thousands of LoRA adapters for multimodal models, accepted by CLUSTER'25
 - [ ] [Loquetier: A Virtualized Multi-LoRA Framework for Unified LLM Fine-tuning and Serving](https://arxiv.org/abs/2511.00101): unified LLM Fine-tuning and Serving, accepted by NIPS'25
+- [ ] [Predictive-LoRA: A Proactive and Fragmentation-Aware Serverless Inference System for LLMs](https://arxiv.org/abs/2512.20210): proactive, prediction-based LoRA loading, and LoRA weights management to reduce memory fragmentation
+- [ ] [MixLoRA: An Efficient Multi-Tenant Framework for Concurrently Serving Diverse LoRA Models in Large Language Models](https://dl.acm.org/doi/abs/10.1145/3754598.3754605): dispatch cuda streams to different LoRA rank to optimize sgmv kernel, accepted by ICPP'25
+- [ ] [Block-Diagonal LoRA for Eliminating Communication Overhead in Tensor Parallel LoRA Serving](https://arxiv.org/abs/2510.23346): optimize LoRA to Block-Diagonal to eliminate communication overhead in S-LoRA tensor parallel
+- [ ] [AuLoRA: Fine-Grained Loading and Computation Orchestration for Efficient LoRA LLM Serving](https://ieeexplore.ieee.org/abstract/document/11310900): layer-wise LoRA loading and more fine-grained overlapping, and dynamic LoRA batching, accepted by ICCD'25
+- [ ] [Serving Heterogeneous LoRA Adapters in Distributed LLM Inference Systems](https://arxiv.org/abs/2511.22880): a workload-aware dynamic adapter placement and routing framework designed to tame rank diversity, by dynamically rebalancing adapters across GPUs and leveraging GPU Direct RDMA for remote access
 
 -------------------------------------  
 For LoRA but not serving  
@@ -934,6 +980,7 @@ Long-Context is a hot point recently.
 - [ ] [TokenSelect: Efficient Long-Context Inference and Length Extrapolation for LLMs via Dynamic Token-Level KV Cache Selection](https://arxiv.org/abs/2411.02886): select some important KV cache to take part in attention computation
 - [ ] [DCP: Addressing Input Dynamism In Long-Context Training via Dynamic Context Parallelism](https://dl.acm.org/doi/10.1145/3731569.3764849): consider the dynamic nature of training data, specifically, the variability in sequence lengths and token relationships (i.e., attention patterns) across samples, accepted by SOSP'25
 - [ ] [IC-Cache: Efficient Large Language Model Serving via In-context Caching](https://dl.acm.org/doi/10.1145/3731569.3764829): leveraging historical request-response pairs from larger models as in-context examples, introduces intricate trade-offs between response quality, latency, and system throughput, accepted by SOSP'25
+- [ ] [CascadeInfer: Low-Latency and Load-Balanced LLM Serving via Length-Aware Scheduling](https://arxiv.org/abs/2512.19179): dynamically reschedules requests across multiple instances serving the same LLM to mitigate per-instance length heterogeneity by partitioning these instances into length-specialized groups, each handling requests within a designated length range, naturally forming a pipeline
 
 #### Complex ML loads
 
@@ -1018,6 +1065,7 @@ Here are two repositories have some papers for MoE: [Papers: MoE/Ensemble](https
 - [] [BrownoutServe: SLO-Aware Inference Serving under Bursty Workloads for MoE-based LLMs](https://arxiv.org/abs/2507.17133): merge experts, adjust the processing of certain tokens, which means adjusting the algorithm to improve efficiency
 - [ ] [A3D-MoE: Acceleration of Large Language Models with Mixture of Experts via 3D Heterogeneous Integration](https://arxiv.org/abs/2507.19142): hardware-software co-design but the technical aspects seem a bit strange
 - [ ] [MoE-Prism: Disentangling Monolithic Experts for Elastic MoE Services via Model-System Co-Designs](https://arxiv.org/abs/2510.19366): deconstructs monolithic experts into fine-grained "sub-experts" and then schedule 
+- [ ] [MixServe: An Automatic Distributed Serving System for MoE Models with Hybrid Parallelism Based on Fused Communication Algorithm](https://arxiv.org/abs/2601.08800): TP-EP hybrid parallelism based on fused AR-A2A communication algorithm that overlaps intra-node AR communication and inter-node A2A communication, accepted by ICDCS'26
 
 #### MoE training
 
@@ -1056,6 +1104,10 @@ Here are two repositories have some papers for MoE: [Papers: MoE/Ensemble](https
 - [ ] [RServe: Overlapping Encoding and Prefill for Efficient LMM Inference](https://arxiv.org/abs/2509.24381): orchestrates intra- and inter-request pipelines for LLM inference
 - [ ] [Nova: Real-Time Agentic Vision-Language Model Serving with Adaptive Cross-Stage Parallelization](https://arxiv.org/abs/2509.21301): for VLM serving
 - [ ] [Argus: Quality-Aware High-Throughput Text-to-Image Inference Serving System](https://arxiv.org/abs/2511.06724): selects the right level of approximation for each prompt to maintain quality while meeting throughput targets
+- [ ] ⭐ [vLLM-Omni: Fully Disaggregated Serving for Any-to-Any Multimodal Models](https://arxiv.org/abs/2602.02204): disaggregate multimodal serving into different stages for any-to-any models, support batching, GPU allocation and communication connector
+- [ ] [OnePiece: A Large-Scale Distributed Inference System with RDMA for Complex AI-Generated Content (AIGC) Workflows](https://arxiv.org/abs/2601.20655): split MultiModal pipeline into fine-grained microservice, and use GPU RDMA for communication
+- [ ] [Cornserve: Efficiently Serving Any-to-Any Multimodal Models](https://arxiv.org/abs/2512.14098): allows a computation graph consists of heterogeneous components, then use a planer to to find an optimized deployment plan, finally run it with a distributed runtime
+- [ ] [Enabling Disaggregated Multi-Stage MLLM Inference via GPU-Internal Scheduling and Resource Sharing](https://arxiv.org/abs/2512.17574): optimize the three-stage pipeline: multimodal preprocessing, vision encoding, and LLM inference
 
 #### Training in Multimodal
 
@@ -1072,6 +1124,10 @@ Here are two repositories have some papers for MoE: [Papers: MoE/Ensemble](https
 - [ ] [DiffServe: Efficiently Serving Text-to-Image Diffusion Models with Query-Aware Model Scaling](https://openreview.net/forum?id=1N3ShLfcTf): address the problem of serving text-to-image generation diffusion models in a query-aware resource-efficient manner by serving "easy" queries using a lightweight diffusion model without compromising image generation quality
 - [ ] [FlashPS: Efficient Generative Image Editing with Mask-aware Caching and Scheduling](https://home.cse.ust.hk/~weiwa/papers/flashPS-eurosys26.pdf): towards a very specfic application: Generative image editing using diffusion models, accepted by EuroSys'26
 - [ ] [TridentServe: A Stage-level Serving System for Diffusion Pipelines](https://arxiv.org/abs/2510.02838): automatically, dynamically derives the placement plan for the encode-diffuse-decode three-stage, with dispatch plan, under guidence of Bin CUI
+- [ ] [Understanding Diffusion Model Serving in Production: A Top-Down Analysis of Workload, Scheduling, and Resource Efficiency](https://dl.acm.org/doi/abs/10.1145/3772052.3772206): the actual industrial trace of multimodal, propose a targeted optimization system, accepted by SoCC'25
+- [ ] [ModServe: Modality- and Stage-Aware Resource Disaggregation for Scalable Multimodal Model Serving](https://dl.acm.org/doi/abs/10.1145/3772052.3772254): analyse the variable, heavy-tailed request distributions, and decouples model stages for different LMM architectures, accepted by SoCC'25
+- [ ] [MixFusion: A Patch-Level Parallel Serving System for Mixed-Resolution Diffusion Models](https://dl.acm.org/doi/abs/10.1145/3774934.3786420): fine-grained patch-level parallelism to enable efficient batching of mixed-resolution requests and a patch-tailored cache management policy to exploit the patch-level locality benefits, accepted by PPoPP'26
+- [ ] [ChituDiffusion: A Data-Characteristic-Aware Serving System for Diffusion Models](https://dl.acm.org/doi/abs/10.1145/3774934.3786424): leverages the locality of data properties to recompose a diffusion pipeline into dGraphs with shared optimization opportunities, enabling thorough compile-time and runtime co-optimizations, accepted by PPoPP'26
 
 ### Compound Inference Systems
 
@@ -1127,6 +1183,10 @@ What is this? maybe multiple LLM?
 - [ ] ⭐ [Batch Query Processing and Optimization for Agentic Workflows](https://arxiv.org/abs/2509.02121): represents each workflow as a structured query plan DAG and constructs a consolidated graph for batched queries that exposes shared computation
 - [ ] [What Limits Agentic Systems Efficiency?](https://arxiv.org/abs/2510.16276): based on that web environment latency can contribute as much as 53.7% to the overall latency in a web-based agentic system
 - [ ] [A CPU-Centric Perspective on Agentic AI](https://arxiv.org/abs/2511.00739): tool processing on CPUs can take up to 90.6% of the total latency, really amazing idea
+- [ ] [DyOrc: Efficient Serving of Dynamic Machine Learning Workflows](https://dl.acm.org/doi/abs/10.1145/3772052.3772218): models as services and an efficient serving system for dynamic machine learning workflows with conditionally activated model components, to optimize the workflow system, accepted by SoCC'25
+- [ ] [Aragog: Just-in-Time Model Routing for Scalable Serving of Agentic Workflows](https://arxiv.org/abs/2511.20975): optimize the strategy which is cost-aware assignment of workflow agents to specific LLMs, through both static and dynamic assignment
+- [ ] [Astraea: A State-Aware Scheduling Engine for LLM-Powered Agents](https://arxiv.org/abs/2512.14142): a scheduling engine targets at the request's JCT
+- [ ] [The Cost of Dynamic Reasoning: Demystifying AI Agents and Test-Time Scaling from an AI Infrastructure Perspective](https://arxiv.org/abs/2506.04301): comprehensive system-level analysis of AI agents, quantifying their resource usage, latency behavior, energy consumption, and datacenter-wide power consumption demands across diverse agent designs and test-time scaling strategies, accepted by HPCA'26
 
 ### Fault Tolerance
 
@@ -1135,6 +1195,7 @@ What is this? maybe multiple LLM?
 - [ ] [Partial Experts Checkpoint: Efficient Fault Tolerance for Sparse Mixture-of-Experts Model Training](https://arxiv.org/abs/2408.04307): checkpointing in MoE
 - [ ] [Robust LLM Training Infrastructure at ByteDance](https://dl.acm.org/doi/10.1145/3731569.3764838): from bytedance, in training, accepted by SOSP'25
 - [ ] [Enhancing reliability in AI inference services: An empirical study on real production incidents](https://arxiv.org/abs/2511.07424): identifies dominant failure modes (in our dataset ~60% inference engine failures, within that category ~40% timeouts)
+- [ ] [THORN-ML: Transparent Hardware Offloaded Resilient Networks for RDMA based Distributed ML Workloads](https://dl.acm.org/doi/10.1145/3772052.3772225): fault tolerance for network
 
 ### Energy Optimization
 
@@ -1145,6 +1206,8 @@ It is usually related to CPU-GPU heterogeneity and GPU power consumption.
 - [ ] [AGFT: An Adaptive GPU Frequency Tuner for Real-Time LLM Inference Optimization](https://arxiv.org/abs/2508.01744): employs online reinforcement learning to autonomously learn an optimal frequency tuning policy
 - [ ] [GreenLLM: SLO-Aware Dynamic Frequency Scaling for Energy-Efficient LLM Serving](https://arxiv.org/abs/2508.16449): minimizes GPU energy by explicitly separating prefill and decode control
 - [ ] [VoltanaLLM: Feedback-Driven Frequency Control and State-Space Routing for Energy-Efficient LLM Serving](https://arxiv.org/abs/2509.04827): tune GPU frequency
+- [ ] [Understanding Efficiency: Quantization, Batching, and Serving Strategies in LLM Energy Use](https://arxiv.org/abs/2601.22362): a survey to understand GPU energy cost
+- [ ] [A Universal Load Balancing Principle and Its Application to Large Language Model Serving](https://arxiv.org/abs/2601.17855): optimize load balance to save energy
 
 ### Early Exits
 
@@ -1187,6 +1250,7 @@ It is usually related to CPU-GPU heterogeneity and GPU power consumption.
 - [ ] [Marconi: Prefix Caching for the Era of Hybrid LLMs](https://arxiv.org/abs/2411.19379): prefix cache for new model arch like combine attention with SSM
 - [ ] [Comprehensive Deadlock Prevention for GPU Collective Communication](https://dl.acm.org/doi/10.1145/3689031.3717466): communication library
 - [ ] [Quilt: Resource-aware Merging of Serverless Workflows](https://dl.acm.org/doi/10.1145/3731569.3764830): maybe useful on GPU
+- [ ] [Uno: A One-Stop Solution for Inter- and Intra-Data Center Congestion Control and Reliable Connectivity](https://dl.acm.org/doi/10.1145/3712285.3759884): network in data centers
 
 #### Dataflow
 

@@ -1,7 +1,7 @@
 # Conference List
 
 This is a list for recording the timeline of the top conferences in system/database/network that will also pay attention to MLSys.  
-It will start from 2024/01/01.  
+It will start from 2025/01/01.  
 Conference already checked will be add to the `README.md`.  
 Sorted by their opening time.  
 
@@ -21,8 +21,8 @@ Sorted by their opening time.
 | [ICDCS](https://dblp.uni-trier.de/db/conf/icdcs/index.html) | Jul23 &#124; opened | &#10004; |
 | [SOSP](https://dblp.uni-trier.de/db/conf/sosp/index.html) | Oct13 &#124; opened | &#10004; |
 | [MICRO](https://dl.acm.org/doi/proceedings/10.1145/3725843) | Oct18 &#124; opened | &#10004; |
-| [SC](http://dblp.uni-trier.de/db/conf/sc/) | Nov12 &#124; not open | x |
-| [SoCC](https://dblp.uni-trier.de/db/conf/cloud/index.html) | Nov19 &#124; not open | x |
+| [SC](http://dblp.uni-trier.de/db/conf/sc/) | Nov12 &#124; opened | &#10004; |
+| [SoCC](https://dblp.uni-trier.de/db/conf/cloud/index.html) | Nov19 &#124; opened | &#10004; |
 
 ## DATABASE
 
